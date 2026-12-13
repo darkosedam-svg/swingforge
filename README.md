@@ -1,5 +1,16 @@
 # swingforge
 
+**In plain words:** swingforge is a research engine that tests whether a trading strategy really has an edge, or only looks good because many variations were tried. It runs each idea over years of market data, compares it with a random baseline, and only accepts a result that survives a strict statistical gate.
+
+- **What it found:** over 908 trials on four years of crypto data, nothing passed. That null result is the point: the system refuses to report an edge that is not there. The story is in [docs/case-study.md](docs/case-study.md).
+- **What it is made of:** one engine shared by backtesting and paper trading, adapters for Hyperliquid, OANDA and OKX, a FastAPI dashboard, and deployment scripts for a Linux server.
+- **How it is checked:** 994 tests, with import layering between modules enforced inside the test suite.
+- **Try it:** install [uv](https://docs.astral.sh/uv/), then follow the [Quickstart](#quickstart) below.
+
+It does research and paper trading only; it places no live orders.
+
+## Overview
+
 A venue-agnostic swing-trading research and paper-trading system: Daily bias, 4H execution, crypto perps (Hyperliquid) and FX majors (OANDA practice), with OKX swaps as a research-only source of deeper crypto history. It answers one question honestly: does any of three entry families (ICT structure, supply/demand zones, or a frequency-matched random baseline) show an out-of-sample edge, and which exit rule captures it best. Backtest and paper trading share one engine, and no result exists without passing a statistical gate that accounts for the full search.
 
 Scope: research and paper trading only. Live order placement is a separate spec, gated on tournament and paper results.
@@ -96,3 +107,7 @@ Each is recorded in the relevant handoff note under `docs/superpowers/handoffs/`
 ## Deployment
 
 `deploy/README.md` is the runbook: provisioning, credentials, backfill, tournament, reading the report, enabling gate-passed configs as `swingforge-paper@<venue>-<slug>` instances, the 60-day / 30-trade check, paper-vs-backtest reconciliation, cassette recording, kill switch, logs and upgrades.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
